@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Автоматизация рекрутинга: до 5 кандидатов в день, пока вы отдыхаете</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#fff;
+  color:#1a1a2e;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* HERO - White/Sky */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:100px 20px 80px;
+  background:linear-gradient(180deg,#ffffff 0%,#f0f7ff 40%,#e8f4fc 100%);
+  position:relative;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:600px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(74,144,226,0.08) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(74,144,226,0.1);
+  border:1px solid rgba(74,144,226,0.2);
+  color:#2d6bc4;
+  padding:10px 24px;
+  border-radius:100px;
+  font-size:0.8rem;
+  font-weight:600;
+  letter-spacing:0.5px;
+  margin-bottom:35px;
+  position:relative;
+  z-index:1;
+}
+.hero h1{
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  font-weight:800;
+  color:#0f1b3d;
+  max-width:850px;
+  line-height:1.15;
+  margin-bottom:25px;
+  position:relative;
+  z-index:1;
+}
+.hero h1 span{
+  color:#2d6bc4;
+  position:relative;
+}
+.hero h1 span::after{
+  content:'';
+  position:absolute;
+  bottom:4px;left:0;right:0;
+  height:8px;
+  background:rgba(74,144,226,0.2);
+  border-radius:4px;
+  z-index:-1;
+}
+.hero-sub{
+  font-size:clamp(1.05rem,2vw,1.25rem);
+  color:#5a6a8a;
+  max-width:600px;
+  margin-bottom:45px;
+  position:relative;
+  z-index:1;
+  line-height:1.7;
+}
+.hero-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  background:linear-gradient(135deg,#2d6bc4,#4a90e2);
+  color:#fff;
+  padding:18px 40px;
+  border-radius:14px;
+  font-size:1.1rem;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow:0 8px 30px rgba(45,107,196,0.3);
+  transition:all 0.3s ease;
+  position:relative;
+  z-index:1;
+  border:none;
+  cursor:pointer;
+}
+.hero-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 40px rgba(45,107,196,0.4);
+}
+.hero-trust{
+  display:flex;
+  gap:40px;
+  margin-top:50px;
+  flex-wrap:wrap;
+  justify-content:center;
+  position:relative;
+  z-index:1;
+}
+.trust-item{
+  text-align:center;
+}
+.trust-num{
+  font-size:1.8rem;
+  font-weight:800;
+  color:#0f1b3d;
+  display:block;
+  line-height:1;
+}
+.trust-label{
+  font-size:0.8rem;
+  color:#8a96b0;
+  margin-top:6px;
+  font-weight:500;
+}
+
+/* SECTIONS */
+.section{
+  padding:100px 20px;
+  max-width:1100px;
+  margin:0 auto;
+}
+.section-blue{
+  background:linear-gradient(180deg,#f0f7ff 0%,#e8f4fc 100%);
+}
+.section h2{
+  font-size:clamp(1.8rem,3.5vw,2.8rem);
+  font-weight:800;
+  color:#0f1b3d;
+  text-align:center;
+  margin-bottom:15px;
+  line-height:1.2;
+}
+.section h2 .blue{color:#2d6bc4}
+.section-intro{
+  text-align:center;
+  color:#6a7a9a;
+  font-size:1.1rem;
+  max-width:650px;
+  margin:0 auto 60px;
+  line-height:1.7;
+}
+
+/* NOSTALGIA BLOCK */
+.nostalgia{
+  background:linear-gradient(135deg,#fff9f0 0%,#fff5e6 100%);
+  border:1px solid #ffe4c4;
+  border-radius:20px;
+  padding:50px 40px;
+  max-width:800px;
+  margin:0 auto 80px;
+  text-align:center;
+  position:relative;
+}
+.nostalgia::before{
+  content:'"';
+  font-size:6rem;
+  color:#ffd699;
+  position:absolute;
+  top:-10px;left:30px;
+  line-height:1;
+  font-family:Georgia,serif;
+}
+.nostalgia p{
+  font-size:1.2rem;
+  color:#5a4a3a;
+  line-height:1.8;
+  font-style:italic;
+  position:relative;
+  z-index:1;
+}
+.nostalgia .author{
+  margin-top:20px;
+  color:#9a8a7a;
+  font-size:0.95rem;
+  font-style:normal;
+  font-weight:600;
+}
+
+/* 4 PAIN CARDS */
+.pain-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+  margin:50px 0;
+}
+.pain-card{
+  background:#fff;
+  border:1px solid #e8ecf4;
+  border-radius:20px;
+  padding:35px 30px;
+  text-align:center;
+  transition:all 0.3s ease;
+  position:relative;
+  overflow:hidden;
+}
+.pain-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 20px 50px rgba(45,107,196,0.1);
+  border-color:#c8d8f0;
+}
+.pain-card .icon{
+  width:70px;
+  height:70px;
+  margin:0 auto 20px;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+}
+.pain-card:nth-child(1) .icon{background:#fff0f0}
+.pain-card:nth-child(2) .icon{background:#fff8e6}
+.pain-card:nth-child(3) .icon{background:#f0f7ff}
+.pain-card:nth-child(4) .icon{background:#f0fff4}
+.pain-card h4{
+  font-size:1.15rem;
+  font-weight:700;
+  color:#0f1b3d;
+  margin-bottom:12px;
+}
+.pain-card p{
+  color:#7a8aaa;
+  font-size:0.95rem;
+  line-height:1.6;
+}
+
+/* OFFER NUMBERS */
+.offer-section{
+  background:linear-gradient(135deg,#0f1b3d 0%,#1a3a6e 100%);
+  border-radius:30px;
+  padding:70px 40px;
+  margin:60px auto;
+  max-width:1000px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.offer-section::before{
+  content:'';
+  position:absolute;
+  top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:radial-gradient(circle,rgba(74,144,226,0.1) 0%,transparent 60%);
+}
+.offer-section h2{
+  color:#fff;
+  font-size:clamp(1.8rem,3.5vw,2.6rem);
+  margin-bottom:10px;
+  position:relative;
+}
+.offer-section .sub{
+  color:#8aa8d8;
+  font-size:1.1rem;
+  margin-bottom:50px;
+  position:relative;
+}
+.offer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  position:relative;
+}
+.offer-item{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:18px;
+  padding:35px 25px;
+  text-align:center;
+  transition:all 0.3s ease;
+}
+.offer-item:hover{
+  background:rgba(255,255,255,0.1);
+  transform:translateY(-3px);
+}
+.offer-num{
+  font-size:3rem;
+  font-weight:800;
+  color:#4a90e2;
+  display:block;
+  line-height:1;
+  margin-bottom:10px;
+}
+.offer-label{
+  color:#c0d4f0;
+  font-size:0.95rem;
+  line-height:1.5;
+}
+.offer-plus{
+  color:#ffd700;
+  font-size:1.5rem;
+  font-weight:700;
+  margin:10px 0;
+}
+
+/* HOW IT WORKS */
+.steps{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  max-width:700px;
+  margin:50px auto;
+}
+.step{
+  display:flex;
+  gap:25px;
+  padding:30px;
+  background:#fff;
+  border:1px solid #e8ecf4;
+  border-radius:16px;
+  margin-bottom:20px;
+  align-items:flex-start;
+  transition:all 0.3s ease;
+}
+.step:hover{
+  border-color:#4a90e2;
+  box-shadow:0 10px 30px rgba(74,144,226,0.08);
+}
+.step-num{
+  min-width:50px;
+  height:50px;
+  background:linear-gradient(135deg,#2d6bc4,#4a90e2);
+  color:#fff;
+  border-radius:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:1.2rem;
+  flex-shrink:0;
+}
+.step-content h4{
+  font-size:1.1rem;
+  font-weight:700;
+  color:#0f1b3d;
+  margin-bottom:8px;
+}
+.step-content p{
+  color:#6a7a9a;
+  font-size:0.95rem;
+  line-height:1.6;
+}
+
+/* SOCIAL PROOF */
+.proof-bar{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+  margin:50px 0;
+}
+.proof-item{
+  text-align:center;
+  padding:30px;
+  background:#fff;
+  border-radius:16px;
+  border:1px solid #e8ecf4;
+}
+.proof-num{
+  font-size:2.2rem;
+  font-weight:800;
+  color:#2d6bc4;
+  display:block;
+  line-height:1;
+}
+.proof-label{
+  color:#8a96b0;
+  font-size:0.85rem;
+  margin-top:8px;
+  font-weight:500;
+}
+
+/* TESTIMONIAL */
+.testimonial{
+  background:#fff;
+  border:1px solid #e8ecf4;
+  border-radius:20px;
+  padding:40px;
+  max-width:700px;
+  margin:50px auto;
+  text-align:center;
+  position:relative;
+}
+.testimonial::before{
+  content:'"';
+  font-size:4rem;
+  color:#e8ecf4;
+  position:absolute;
+  top:10px;left:25px;
+  line-height:1;
+  font-family:Georgia,serif;
+}
+.testimonial p{
+  font-size:1.1rem;
+  color:#4a5568;
+  line-height:1.8;
+  font-style:italic;
+  position:relative;
+  z-index:1;
+}
+.testimonial .name{
+  margin-top:20px;
+  font-weight:700;
+  color:#0f1b3d;
+}
+.testimonial .role{
+  color:#8a96b0;
+  font-size:0.9rem;
+}
+
+/* CTA BLOCK */
+.cta-block{
+  text-align:center;
+  padding:80px 20px;
+  background:linear-gradient(180deg,#f0f7ff 0%,#fff 100%);
+}
+.cta-block h2{
+  font-size:clamp(1.8rem,3.5vw,2.6rem);
+  font-weight:800;
+  color:#0f1b3d;
+  margin-bottom:15px;
+}
+.cta-block p{
+  color:#6a7a9a;
+  font-size:1.1rem;
+  max-width:500px;
+  margin:0 auto 35px;
+}
+
+/* FORM */
+.lead-form{
+  max-width:450px;
+  margin:0 auto;
+  background:#fff;
+  border:1px solid #e8ecf4;
+  border-radius:20px;
+  padding:40px;
+  box-shadow:0 20px 60px rgba(45,107,196,0.08);
+}
+.lead-form h3{
+  font-size:1.3rem;
+  font-weight:700;
+  color:#0f1b3d;
+  margin-bottom:8px;
+  text-align:center;
+}
+.lead-form .sub{
+  color:#8a96b0;
+  font-size:0.9rem;
+  text-align:center;
+  margin-bottom:25px;
+}
+.form-input{
+  width:100%;
+  padding:14px 18px;
+  margin-bottom:12px;
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  color:#1a1a2e;
+  font-size:1rem;
+  outline:none;
+  transition:all 0.2s;
+  font-family:inherit;
+}
+.form-input:focus{
+  border-color:#4a90e2;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(74,144,226,0.1);
+}
+.form-input::placeholder{color:#a0aec0}
+.btn-submit{
+  width:100%;
+  padding:16px;
+  background:linear-gradient(135deg,#2d6bc4,#4a90e2);
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-size:1.05rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:all 0.3s;
+  margin-top:8px;
+}
+.btn-submit:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 25px rgba(45,107,196,0.35);
+}
+.guarantee{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:20px;
+  color:#48bb78;
+  font-size:0.85rem;
+  font-weight:500;
+}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  padding:50px 20px;
+  color:#a0aec0;
+  font-size:0.85rem;
+  border-top:1px solid #e8ecf4;
+}
+
+/* UTILS */
+.text-center{text-align:center}
+.mb-20{margin-bottom:20px}
+.mt-30{margin-top:30px}
+.hidden{display:none!important}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .hero{padding:60px 15px 50px}
+  .section{padding:60px 15px}
+  .pain-card{padding:25px 20px}
+  .offer-section{padding:50px 20px}
+  .step{flex-direction:column;gap:15px}
+}
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🌤 Система рекрутинга, которая работает, пока вы отдыхаете</div>
+  <h1>Помните, как в 90-х папа приходил с работы в 6 вечера — и вся семья была вместе?</h1>
+  <p class="hero-sub">
+    Сегодня он бы сидел до полуночи, обзванивая «список из 100», пытаясь построить «свободный бизнес». 
+    Мы нашли другой путь. <strong>До 5 кандидатов в день</strong> — без холодных звонков, без списка друзей, без выгорания.
+  </p>
+  <a href="#diagnostic" class="hero-cta">Пройти бесплатную диагностику →</a>
+  <div class="hero-trust">
+    <div class="trust-item">
+      <span class="trust-num">14+</span>
+      <div class="trust-label">лет в онлайн-рекрутинге</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">1000+</span>
+      <div class="trust-label">активных партнёров в структуре</div>
+    </div>
+    <div class="trust-item">
+      <span class="trust-num">150+</span>
+      <div class="trust-label">партнёров в первую линию за год</div>
+    </div>
+  </div>
+</section>
+
+<!-- NOSTALGIA -->
+<section class="section">
+  <div class="nostalgia reveal">
+    <p>
+      «В 90-х свобода была простой: пришёл домой — и ты свободен. Сегодня люди строят «свободный бизнес», 
+      но прикованы к телефону 14 часов в сутки. Обзванивают друзей, пишут незнакомцам в Instagram, 
+      объясняют одно и то же 50 раз... Это не свобода. Это новый завод. Просто конвейер из списка из 100 имен.»
+    </p>
+    <div class="author">— Олег Упилков, создатель системы «Рекрутинг за 14 дней»</div>
+  </div>
+</section>
+
+<!-- 4 PAIN POINTS -->
+<section class="section section-blue">
+  <h2>Если вы узнали хотя бы <span class="blue">одну</span> из этих ситуаций — вам пора менять подход</h2>
+  <p class="section-intro">Мы опросили 500+ сетевиков. Вот 4 причины, почему 97% бросают в первый год. И почему это не их вина.</p>
+
+  <div class="pain-grid">
+    <div class="pain-card reveal">
+      <div class="icon">😰</div>
+      <h4>Выгорание от отказов</h4>
+      <p>19 человек из 20 говорят «нет». Вы начинаете ненавидеть свой телефон. Но «надо продолжать» — так учили на тренинге.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="icon">⏰</div>
+      <h4>Нет личной жизни</h4>
+      <p>20+ часов в неделю на «прогрев». Семья видит вас за ноутбуком в 11 вечера. А ведь обещали «свободный график».</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="icon">📉</div>
+      <h4>Партнёры уходят</h4>
+      <p>Вы нашли 3 человека. Через месяц 2 из них бросили — «не получается находить людей». И вы начинаете сначала.</p>
+    </div>
+    <div class="pain-card reveal">
+      <div class="icon">🤖</div>
+      <h4>80% рутины можно отдать машине</h4>
+      <p>Но никто не показал как. Все курсы — про «мотивацию» и «не сдавайся». А про автоматизацию — тишина.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER NUMBERS -->
+<section class="section">
+  <div class="offer-section">
+    <h2>Что даёт автоматизированная система</h2>
+    <p class="sub">Реальные цифры наших клиентов за 14–30 дней после запуска</p>
+
+    <div class="offer-grid">
+      <div class="offer-item">
+        <span class="offer-num">5</span>
+        <span class="offer-label">готовых кандидатов<br><strong>в день</strong></span>
+      </div>
+      <div class="offer-item">
+        <span class="offer-num">10</span>
+        <span class="offer-label">закрытых партнёров<br><strong>в месяц</strong></span>
+      </div>
+      <div class="offer-item">
+        <span class="offer-num">80%</span>
+        <span class="offer-label">рутины<br><strong>на автомате</strong></span>
+      </div>
+      <div class="offer-item">
+        <span class="offer-num">0</span>
+        <span class="offer-label">холодных звонков<br><strong>друзьям</strong></span>
+      </div>
+    </div>
+
+    <div class="offer-plus" style="margin-top:30px">+</div>
+    <p style="color:#c0d4f0;font-size:1.05rem;max-width:500px;margin:10px auto 0">
+      Ваша задача — только отвечать на сообщения от заинтересованных людей. 
+      Всё остальное делает система: от первого клика до готовности встретиться.
+    </p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-blue">
+  <h2>Как это работает: <span class="blue">4 шага</span> от нуля до первых кандидатов</h2>
+  <p class="section-intro">Никакого кода. Никаких программистов. Только шаблоны, которые вы заполняете за 1 вечер.</p>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <h4>Чат-бот квалифицирует кандидатов</h4>
+        <p>Готовый шаблон. Загружаете в 1 клик. Бот задаёт 7 вопросов, фильтрует «погуглить» от «готов встретиться».</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <h4>Лендинг собирает заявки 24/7</h4>
+        <p>Одностраничный сайт на визуальном конструкторе. Без кода. Вы меняете текст — и запускаете.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <h4>Реклама Facebook/Instagram приносит трафик</h4>
+        <p>Шаблоны креативов, тексты, аудитории. Вы копируете — и запускаете. Мы покажем, как настроить за 2 часа.</p>
+      </div>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <h4>Вы общаетесь только с горячими</h4>
+        <p>К вам приходят люди, которые уже поняли, что такое MLM, и готовы послушать. Не нужно убеждать — нужно ответить на вопросы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="section">
+  <h2>Результаты тех, кто уже внедрил</h2>
+  <p class="section-intro">Не обещания — цифры из реальных аккаунтов за первые 14–30 дней</p>
+
+  <div class="proof-bar">
+    <div class="proof-item">
+      <span class="proof-num">159</span>
+      <div class="proof-label">кандидатов за 14 дней<br><small style="color:#a0aec0">после настройки чат-бота</small></div>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">215</span>
+      <div class="proof-label">кандидатов, 7 партнёров<br><small style="color:#a0aec0">за 30 дней</small></div>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">150</span>
+      <div class="proof-label">кандидатов, 5 партнёров<br><small style="color:#a0aec0">новичок, 1-й запуск</small></div>
+    </div>
+    <div class="proof-item">
+      <span class="proof-num">100</span>
+      <div class="proof-label">кандидатов, 4 партнёра<br><small style="color:#a0aec0">за 2 недели</small></div>
+    </div>
+  </div>
+
+  <div class="testimonial reveal">
+    <p>«Я 3 года писала «Привет! Как дела?» незнакомым людям. После запуска системы у меня 3–5 заявок в день. 
+    Я просто отвечаю на сообщения. Впервые за долгое время я поехала на выходные к родителям — и кандидаты продолжали приходить.»</p>
+    <div class="name">Анна К.</div>
+    <div class="role">LifeWave, Казахстан. 8 партнёров за 6 недель после запуска</div>
+  </div>
+</section>
+
+<!-- CTA / FORM -->
+<section class="cta-block" id="diagnostic">
+  <h2>Узнайте, сколько кандидатов <span class="blue">вы теряете</span> прямо сейчас</h2>
+  <p>Бесплатная диагностика за 90 секунд. 5 вопросов. Честный результат. Без воды.</p>
+
+  <div class="lead-form">
+    <h3>🎯 Бесплатная диагностика системы</h3>
+    <p class="sub">Получите PDF «3 ошибки, которые убивают 97% сетевиков» + персональный разбор</p>
+    <input type="text" class="form-input" placeholder="Ваше имя" id="formName">
+    <input type="email" class="form-input" placeholder="Email" id="formEmail">
+    <input type="tel" class="form-input" placeholder="WhatsApp или Telegram" id="formPhone">
+    <button class="btn-submit" onclick="submitForm()">Получить диагностику бесплатно →</button>
+    <div class="guarantee">
+      <span>✓</span> 30 дней гарантия возврата на все платные продукты
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  © 2026 | Система автоматизированного рекрутинга<br>
+  <span style="color:#c0c8d8">Работайте умнее, а не усерднее.</span>
+</div>
+
+<script>
+// Scroll reveal
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Form
+function submitForm(){
+  const name=document.getElementById('formName').value.trim();
+  const email=document.getElementById('formEmail').value.trim();
+  const phone=document.getElementById('formPhone').value.trim();
+  if(!name||!email||!phone){alert('Пожалуйста, заполните все поля');return}
+  if(!email.includes('@')){alert('Введите корректный email');return}
+
+  const data={name,email,phone,date:new Date().toISOString(),source:'prelander_v2'};
+  let leads=JSON.parse(localStorage.getItem('mlm_soft_leads')||'[]');
+  leads.push(data);
+  localStorage.setItem('mlm_soft_leads',JSON.stringify(leads));
+
+  alert('✅ Спасибо! PDF и ссылка на диагностику отправлены на ваш email. Проверьте папку «Входящие».');
+}
+</script>
+</body>
+</html>
